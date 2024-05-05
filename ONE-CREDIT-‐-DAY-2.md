@@ -47,3 +47,33 @@ OUTPUT:
 
 ![WhatsApp Image 2024-05-05 at 13](https://github.com/MUKESH-2324/7376211CS218-GOLANG-ONE-CREDIT/assets/168955058/c7cae3c4-d174-4e5e-b4c4-bd1ddb3f2086)
 
+DOCKER:
+```
+# Create build stage based on buster image
+FROM golang:1.16-buster AS builder
+
+# Create working directory under /app
+WORKDIR /app
+
+# Copy over all go config (go.mod, go.sum etc.)
+COPY go.* ./
+
+# Install any required modules
+RUN go mod download
+# Copy over Go source code
+COPY *.go ./
+
+# Run the Go build and output binary under hello_go_http
+RUN go build -o /hello_go_http
+
+# Make sure to expose the port the HTTP server is using
+EXPOSE 8080
+
+# Run the app binary when we run the container
+ENTRYPOINT ["/hello_go_http"]
+```
+
+OUTPUT:
+![Screenshot (28)](https://github.com/MUKESH-2324/7376211CS218-GOLANG-ONE-CREDIT/assets/168955058/cd0b7b09-c25c-48be-9725-b802c393474f)
+
+
