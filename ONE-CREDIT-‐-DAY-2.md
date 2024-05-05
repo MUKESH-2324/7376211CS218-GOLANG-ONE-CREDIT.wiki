@@ -1,4 +1,5 @@
 CODE TO RUN IN LOCALHOST:
+```
 package main
 import (
 	"fmt"
@@ -30,7 +31,7 @@ func main() {
 		log.Fatal(err)
 	}
 }
-
+```
 OUTPUT:
 ![Screenshot (26)](https://github.com/MUKESH-2324/7376211CS218-GOLANG-ONE-CREDIT/assets/168955058/0d38f836-d00b-43a0-beb9-52207facb156)
 
